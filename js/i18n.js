@@ -26,7 +26,11 @@ const translations = {
         'about.title': 'About',
         'about.intro': 'AI scientist and technology leader with nearly 30 years of experience across conversational AI, network intelligence, AI platforms, and safe foundation models. Chief Scientist of China Mobile Group; former Chair of LF Networking, the world\'s largest open-source networking community. Led the development of the Jiutian AI Platform and foundation-model technologies, supporting 4,000+ production use cases, 30+ enterprise and government clients across 9 sectors, and services reaching over one billion users.',
         'about.research': 'Research:',
+<<<<<<< HEAD
         'about.research.text': '250+ academic papers; nearly 7,000 citations; 100+ authorized patents and 200+ pending patent applications; 1 co-authored book.',
+=======
+        'about.research.text': '{paperCount}+ academic papers; nearly {citationCount} citations; {patentCount}+ authorized patents and {pendingPatentCount}+ pending patent applications; {bookCount} co-authored book.',
+>>>>>>> 33e0865 (更新excel表格内容)
         'about.leadership': 'Leadership & Impact:',
         'about.leadership.text': '20+ awards; 100+ keynote/invited talks; 4,000+ AI production use cases; 30+ major enterprise deployments.',
         'about.tech.leadership': 'Research and Technology Leadership:',
@@ -187,8 +191,8 @@ const translations = {
         // 首页
         'about.title': '个人简介',
         'about.intro': '人工智能科学家和技术领导者，在对话式人工智能、网络智能、人工智能平台及安全基础模型等领域深耕近30年。现任中国移动集团首席科学家，曾任全球最大开源网络社区LF Networking董事会主席，带领团队开展九天人工智能平台及基础模型技术研发。',
-        'about.research': '学术研究：', 
-        'about.research.text': '发表学术论文250余篇，引用次数近7000次；拥有授权专利100余项，在审专利申请200余项；参与著书一部。',
+        'about.research': '学术研究：',
+        'about.research.text': '发表学术论文{paperCount}余篇，引用次数近{citationCount}次；拥有授权专利{patentCount}余项，在审专利申请{pendingPatentCount}余项；参与著书{bookCount}部。',
         'about.leadership': '产业影响：',
         'about.leadership.text': '获得20余项奖项；受邀参加行业峰会并作报告100余场；相关成果已支撑4000余个生产应用场景，覆盖9个行业的30余家政企客户，服务用户超过10亿。',
         'about.tech.leadership': '代表成果：',
@@ -348,6 +352,19 @@ const translations = {
             var el = elements[i];
             var key = el.getAttribute('data-i18n');
             if (t[key] !== undefined) {
+                var translatedText = t[key];
+                
+                // ===== 新增：动态替换占位符 =====
+                if (window.statsData) {
+                    for (var dataKey in window.statsData) {
+                        if (window.statsData.hasOwnProperty(dataKey)) {
+                            // 使用正则全局替换 {paperCount} 这样的占位符
+                            var regex = new RegExp('\\{' + dataKey + '\\}', 'g');
+                            translatedText = translatedText.replace(regex, window.statsData[dataKey]);
+                        }
+                    }
+                }
+                // ===============================
                 if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
                     if (el.hasAttribute('placeholder')) {
                         el.placeholder = t[key];
