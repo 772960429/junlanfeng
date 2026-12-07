@@ -26,11 +26,7 @@ const translations = {
         'about.title': 'About',
         'about.intro': 'AI scientist and technology leader with nearly 30 years of experience across conversational AI, network intelligence, AI platforms, and safe foundation models. Chief Scientist of China Mobile Group; former Chair of LF Networking, the world\'s largest open-source networking community. Led the development of the Jiutian AI Platform and foundation-model technologies, supporting 4,000+ production use cases, 30+ enterprise and government clients across 9 sectors, and services reaching over one billion users.',
         'about.research': 'Research:',
-<<<<<<< HEAD
-        'about.research.text': '250+ academic papers; nearly 7,000 citations; 100+ authorized patents and 200+ pending patent applications; 1 co-authored book.',
-=======
         'about.research.text': '{paperCount}+ academic papers; nearly {citationCount} citations; {patentCount}+ authorized patents and {pendingPatentCount}+ pending patent applications; {bookCount} co-authored book.',
->>>>>>> 33e0865 (更新excel表格内容)
         'about.leadership': 'Leadership & Impact:',
         'about.leadership.text': '20+ awards; 100+ keynote/invited talks; 4,000+ AI production use cases; 30+ major enterprise deployments.',
         'about.tech.leadership': 'Research and Technology Leadership:',
