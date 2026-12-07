@@ -368,7 +368,7 @@ const translations = {
                         el.value = t[key];
                     }
                 } else {
-                    el.innerHTML = t[key];
+                    el.innerHTML = translatedText;
                 }
             }
         }
